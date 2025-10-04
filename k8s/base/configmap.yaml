@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ecommerce-config
+  namespace: ecommerce-microservices
+data:
+  # JWT Configuration
+  JWT_SECRET_KEY: "SuperSecretKey123456789012345678901234567890"
+  JWT_ISSUER: "ecommerce-microservices"
+  JWT_AUDIENCE: "ecommerce-users"
+  JWT_EXPIRY_MINUTES: "60"
+  
+  # Service Discovery
+  AUTH_SERVICE_URL: "http://auth-service:5000"
+  PRODUCT_CATALOG_SERVICE_URL: "http://product-catalog-service:5001"
+  ORDER_SERVICE_URL: "http://order-service:5002"
+  INVENTORY_SERVICE_URL: "http://inventory-service:5003"
+  PAYMENT_SERVICE_URL: "http://payment-service:5004"
+  NOTIFICATION_SERVICE_URL: "http://notification-service:5005"
+  SHIPPING_SERVICE_URL: "http://shipping-service:5006"
+  
+  # Database Configuration
+  DATABASE_PROVIDER: "InMemory" # For development
+  
+  # Logging Configuration
+  LOG_LEVEL: "Information"
+  LOG_FORMAT: "JSON"
+  
+  # Health Check Configuration
+  HEALTH_CHECK_TIMEOUT_SECONDS: "30"
+  
+  # CORS Configuration
+  CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:3001,https://ecommerce-frontend.com"
+  
+  # Feature Flags
+  ENABLE_SWAGGER: "true"
+  ENABLE_DETAILED_ERRORS: "true"
+  ENABLE_REQUEST_LOGGING: "true"
+  
+  # Performance Configuration
+  MAX_CONCURRENT_REQUESTS: "100"
+  REQUEST_TIMEOUT_SECONDS: "30"
+  
+  # Event Bus Configuration
+  EVENT_BUS_TYPE: "AzureServiceBus"
+  SERVICE_BUS_MAX_RETRY_ATTEMPTS: "3"
+  SERVICE_BUS_RETRY_DELAY_SECONDS: "5"

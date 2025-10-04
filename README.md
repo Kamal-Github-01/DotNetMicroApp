@@ -1,32 +1,58 @@
-# Microservices Authentication with React
+# Event-Driven E-Commerce Microservices with React
 
-A complete microservices authentication system built with ASP.NET Core backend services and a React frontend. This project demonstrates JWT-based authentication, CORS configuration, and Docker containerization.
+A highly decoupled, event-driven e-commerce microservices system built with ASP.NET Core backend services, React frontend, Azure Service Bus for messaging, and Kubernetes for deployment. This project demonstrates modern microservices patterns including JWT-based authentication, CQRS, Event Sourcing, and the Saga pattern.
 
-## 🏗️ Architecture
+## 🏗️ Event-Driven Architecture
 
-### Backend Services (ASP.NET Core)
+### Core E-Commerce Services (ASP.NET Core)
 
-1. **AuthServer** (Port 5000)
-   - Handles user authentication
-   - Issues JWT tokens
-   - Endpoint: `POST /api/auth/login`
+1. **Authentication Service** (Port 5000)
+   - JWT token generation and validation
+   - User authentication and authorization
+   - Events: `UserRegistered`, `UserLoggedIn`
 
-2. **ServiceA** (Port 5001)
-   - Intermediary service
-   - Communicates with ServiceB
-   - Endpoint: `GET /call-serviceb`
+2. **Product Catalog Service** (Port 5001)
+   - Product information management
+   - Category and inventory data
+   - Events: `ProductCreated`, `ProductUpdated`, `ProductDeleted`
 
-3. **ServiceB** (Port 5002)
-   - Protected resource service
-   - Requires JWT authentication
-   - Endpoint: `GET /api/order/secure-orders`
+3. **Order Service** (Port 5002)
+   - Order creation and management
+   - Order lifecycle orchestration
+   - Events: `OrderCreated`, `OrderUpdated`, `OrderCancelled`
+
+4. **Inventory Service** (Port 5003)
+   - Stock management and reservations
+   - Events: `InventoryReserved`, `InventoryReleased`, `StockUpdated`
+
+5. **Payment Service** (Port 5004)
+   - Payment processing and verification
+   - Events: `PaymentInitiated`, `PaymentCompleted`, `PaymentFailed`
+
+6. **Notification Service** (Port 5005)
+   - Email, SMS, and push notifications
+   - Events: `NotificationSent`, `NotificationFailed`
+
+7. **Shipping Service** (Port 5006)
+   - Shipping calculations and fulfillment
+   - Events: `ShippingCalculated`, `OrderShipped`, `OrderDelivered`
 
 ### Frontend (React)
 
-- **React App** (Port 3000)
-  - User interface for authentication
-  - Communicates with backend services
-  - Handles JWT token management
+- **React E-Commerce App** (Port 3000)
+  - Product catalog browsing
+  - Shopping cart management
+  - Order placement and tracking
+  - User account management
+  - Real-time order status updates
+
+### Messaging Infrastructure
+
+- **Azure Service Bus**
+  - Event-driven communication between services
+  - Topics: `order-events`, `inventory-events`, `payment-events`, `notification-events`
+  - Reliable message delivery with retry policies
+  - Dead letter queue handling
 
 ## 🚀 Features
 

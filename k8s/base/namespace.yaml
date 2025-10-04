@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ecommerce-microservices
+  labels:
+    app.kubernetes.io/name: ecommerce
+    app.kubernetes.io/component: microservices
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ecommerce-auth
+  labels:
+    app.kubernetes.io/name: ecommerce
+    app.kubernetes.io/component: auth
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ecommerce-catalog
+  labels:
+    app.kubernetes.io/name: ecommerce
+    app.kubernetes.io/component: catalog
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ecommerce-orders
+  labels:
+    app.kubernetes.io/name: ecommerce
+    app.kubernetes.io/component: orders
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ecommerce-infrastructure
+  labels:
+    app.kubernetes.io/name: ecommerce
+    app.kubernetes.io/component: infrastructure

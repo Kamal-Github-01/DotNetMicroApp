@@ -1,19 +1,74 @@
 version: '3.8'
 services:
+  # Authentication Service
   authserver:
     build: ./src/AuthServer
     ports:
       - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - SERVICE_NAME=auth-service
+    networks:
+      - ecommerce-network
+
+  # Product Catalog Service
+  product-catalog-service:
+    build: ./src/ProductCatalogService
+    ports:
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - SERVICE_NAME=product-catalog-service
+      - ConnectionStrings__ServiceBus=Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=fake-key-for-development
+    depends_on:
+      - authserver
+    networks:
+      - ecommerce-network
+
+  # Legacy Service A (kept for backward compatibility)
   servicea:
     build: ./src/ServiceA
     ports:
-      - "5001:5001"
+      - "5007:5001"  # Changed port to avoid conflict
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - SERVICE_NAME=service-a
     depends_on:
       - authserver
       - serviceb
+    networks:
+      - ecommerce-network
+
+  # Order Service (evolved from ServiceB)
   serviceb:
     build: ./src/ServiceB
     ports:
       - "5002:5002"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - SERVICE_NAME=order-service
     depends_on:
       - authserver
+    networks:
+      - ecommerce-network
+
+  # React Frontend
+  react-frontend:
+    build:
+      context: ./react-app
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_AUTH_SERVICE_URL=http://localhost:5000
+      - REACT_APP_PRODUCT_CATALOG_SERVICE_URL=http://localhost:5001
+      - REACT_APP_ORDER_SERVICE_URL=http://localhost:5002
+    volumes:
+      - ./react-app/src:/app/src
+      - ./react-app/public:/app/public
+    networks:
+      - ecommerce-network
+
+networks:
+  ecommerce-network:
+    driver: bridge
