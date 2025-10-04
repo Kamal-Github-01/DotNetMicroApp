@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  authserver:
+    build: ./src/AuthServer
+    ports:
+      - "5000:5000"
+  servicea:
+    build: ./src/ServiceA
+    ports:
+      - "5001:5001"
+    depends_on:
+      - authserver
+      - serviceb
+  serviceb:
+    build: ./src/ServiceB
+    ports:
+      - "5002:5002"
+    depends_on:
+      - authserver
